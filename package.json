@@ -16,7 +16,7 @@
     "typescript"
   ],
   "license": "BSD-2-Clause",
-  "author": "Kishor Datta Gupta",
+  "author": "kishordgupta (https://github.com/kishordgupta)",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/kishordgupta/outlierjs.git"
@@ -47,6 +47,7 @@
     "dist",
     "README.md",
     "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
     "CHANGELOG.md"
   ],
   "engines": {

@@ -68,7 +68,10 @@ export function quantileSorted(s: VectorLike, p: number): number {
   const h = (n - 1) * p;
   const lo = Math.floor(h);
   const hi = Math.min(lo + 1, n - 1);
-  return s[lo] + (h - lo) * (s[hi] - s[lo]);
+  const t = h - lo;
+  const diff = s[hi] - s[lo];
+  // NumPy's _lerp: use the upper endpoint for t >= 0.5 for identical rounding.
+  return t >= 0.5 ? s[hi] - diff * (1 - t) : s[lo] + diff * t;
 }
 
 /** Median of `v`. */
@@ -111,7 +114,7 @@ export function skew(v: VectorLike): number {
   }
   m2 /= n;
   m3 /= n;
-  if (m2 <= Number.EPSILON * Math.abs(m) * Math.abs(m) || m2 === 0) return 0;
+  if (m2 <= (Number.EPSILON * m) ** 2) return 0; // scipy's near-constant check
   return m3 / Math.pow(m2, 1.5);
 }
 

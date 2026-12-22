@@ -69,9 +69,15 @@ export function det(A: MatrixLike): number {
 
 /** Cholesky factor `L` with `A = L L^T`, or `null` if `A` is not positive definite. */
 export function cholesky(A: MatrixLike): Matrix | null {
-  const c = new CholeskyDecomposition(ml(A));
-  if (!c.isPositiveDefinite()) return null;
-  return c.lowerTriangularMatrix.to2DArray();
+  // Symmetrise first: matrices that are symmetric only up to rounding make ml-matrix throw.
+  const M = ml(A);
+  const S = M.add(M.transpose()).div(2);
+  try {
+    const c = new CholeskyDecomposition(S);
+    return c.isPositiveDefinite() ? c.lowerTriangularMatrix.to2DArray() : null;
+  } catch {
+    return null;
+  }
 }
 
 /** Natural log of the determinant of a symmetric positive-definite matrix, or `-Infinity`. */
