@@ -1,0 +1,7 @@
+dist
+coverage
+docs
+node_modules
+test/fixtures
+CHANGELOG.md
+.changeset/*.md

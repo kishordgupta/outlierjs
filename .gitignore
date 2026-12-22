@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+docs/
+*.log
+.DS_Store
+.venv/
+__pycache__/
+*.tgz
+.env
