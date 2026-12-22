@@ -52,7 +52,7 @@ jobs:
         if: matrix.os == 'ubuntu-latest' && matrix.node == 22
       - run: npm test
         if: matrix.os != 'ubuntu-latest' || matrix.node != 22
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: matrix.os == 'ubuntu-latest' && matrix.node == 22
         with:
           name: coverage
@@ -73,7 +73,7 @@ jobs:
       - run: npm run check:package
       - run: npm run docs
       - run: npm pack --dry-run
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: dist
           path: dist/
