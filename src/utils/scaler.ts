@@ -3,6 +3,11 @@ import { column } from './array';
 import { columnMeans, columnStds, quantile, median } from './stats';
 import { NotFittedError } from './validation';
 
+/** scikit-learn's `_handle_zeros_in_scale`: near-zero scales become 1. */
+function handleZero(s: number): number {
+  return s < 10 * Number.EPSILON ? 1 : s;
+}
+
 /** Zero-mean, unit-variance scaling per feature (scikit-learn `StandardScaler`). */
 export class StandardScaler {
   mean: Vector | null = null;
@@ -10,7 +15,7 @@ export class StandardScaler {
 
   fit(X: MatrixLike): this {
     this.mean = columnMeans(X);
-    this.scale = columnStds(X).map((s) => (s === 0 ? 1 : s));
+    this.scale = columnStds(X).map(handleZero);
     return this;
   }
 
@@ -49,12 +54,13 @@ export class MinMaxScaler {
     const { dataMin, dataMax } = this;
     if (!dataMin || !dataMax) throw new NotFittedError('MinMaxScaler');
     const [a, b] = this.featureRange;
-    return Array.from(X, (row) =>
-      Array.from(row, (v, j) => {
-        const r = dataMax[j] - dataMin[j];
-        return a + ((v - dataMin[j]) / (r === 0 ? 1 : r)) * (b - a);
-      }),
-    );
+    // Same arithmetic as scikit-learn: X * scale_ + min_
+    const scale = dataMin.map((lo, j) => {
+      const r = dataMax[j] - lo;
+      return (b - a) / (r === 0 ? 1 : r);
+    });
+    const offset = dataMin.map((lo, j) => a - lo * scale[j]);
+    return Array.from(X, (row) => Array.from(row, (v, j) => v * scale[j] + offset[j]));
   }
 
   fitTransform(X: MatrixLike): Matrix {
@@ -78,7 +84,7 @@ export class RobustScaler {
       this.center.push(median(c));
       const iqr =
         quantile(c, this.quantileRange[1] / 100) - quantile(c, this.quantileRange[0] / 100);
-      this.scale.push(iqr === 0 ? 1 : iqr);
+      this.scale.push(handleZero(iqr));
     }
     return this;
   }

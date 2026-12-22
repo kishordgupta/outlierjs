@@ -1,0 +1,30 @@
+name: Bug report
+description: A detector gives wrong results, crashes, or differs from PyOD
+labels: [bug]
+body:
+  - type: input
+    id: detector
+    attributes:
+      label: Detector
+      placeholder: e.g. LOF
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal reproduction
+      description: Code and a small dataset that show the problem. If outlierjs differs from PyOD, include the PyOD snippet and its output.
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: outlierjs 0.1.0, Node 22 / Chrome 131, PyOD 3.6.10
