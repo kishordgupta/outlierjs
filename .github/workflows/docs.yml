@@ -1,8 +1,9 @@
-name: API docs
+name: Site
 
+# Publishes the demo page and the API docs (under /api/) to GitHub Pages.
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -27,9 +28,9 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npm run docs
+      - run: npm run site
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: docs
+          path: site
       - id: deployment
         uses: actions/deploy-pages@v5

@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>outlierjs — outlier detection for JavaScript</title>
+    <meta
+      name="description"
+      content="Try 38 outlier and anomaly detectors ported from PyOD, running in your browser: KNN, LOF, Isolation Forest, ECOD, One-class SVM and more."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='10' cy='20' r='4' fill='%232b4a6f'/%3E%3Ccircle cx='15' cy='14' r='4' fill='%232b4a6f'/%3E%3Ccircle cx='25' cy='7' r='4.5' fill='%23d9480f'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="wrap top-row">
+        <a class="brand" href="./">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <circle cx="10" cy="20" r="4" class="dot-in" />
+            <circle cx="15" cy="14" r="4" class="dot-in" />
+            <circle cx="25" cy="7" r="4.5" class="dot-out" />
+          </svg>
+          outlierjs
+        </a>
+        <nav class="links">
+          <a href="api/">API docs</a>
+          <a href="https://www.npmjs.com/package/outlierjs">npm</a>
+          <a href="https://github.com/kishordgupta/outlierjs">GitHub</a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero wrap">
+      <h1>Outlier detection for JavaScript</h1>
+      <p class="lede">
+        38 detectors ported from <a href="https://github.com/yzhao062/pyod">PyOD</a>, tested against
+        it to about 1e-7. Everything below runs in your browser.
+      </p>
+      <div class="install">
+        <code id="install-cmd">npm install outlierjs</code>
+        <button class="copy" data-copy="#install-cmd" type="button">Copy</button>
+      </div>
+    </section>
+
+    <div class="wrap">
+      <div class="tabs" role="tablist">
+        <button role="tab" aria-selected="true" data-tab="play">Playground</button>
+        <button role="tab" aria-selected="false" data-tab="compare">Compare detectors</button>
+        <button role="tab" aria-selected="false" data-tab="series">Time series</button>
+      </div>
+    </div>
+
+    <main class="wrap">
+      <!-- Playground -->
+      <section id="tab-play" class="tab-panel" role="tabpanel">
+        <div class="play">
+          <div class="card plot-card">
+            <div class="plot" id="plot">
+              <canvas id="plot-canvas"></canvas>
+              <div class="busy" id="plot-busy" hidden><span class="spinner"></span>Computing…</div>
+              <div class="plot-error" id="plot-error" hidden></div>
+              <div class="tip" id="plot-tip" hidden></div>
+            </div>
+            <div class="legend">
+              <span><i class="sw sw-in"></i>Inlier</span>
+              <span><i class="sw sw-out"></i>Flagged outlier</span>
+              <span><i class="sw sw-ring"></i>Injected outlier</span>
+              <span><i class="sw sw-line"></i>Threshold</span>
+            </div>
+            <p class="hint">Click to add a point · Shift-click to remove one</p>
+          </div>
+
+          <div class="side">
+            <div class="card controls">
+              <label class="field">
+                <span>Detector</span>
+                <select id="play-detector"></select>
+              </label>
+              <p class="det-title" id="play-title"></p>
+              <p class="note" id="play-note" hidden></p>
+              <div id="play-params"></div>
+              <label class="field">
+                <span>Contamination <output id="play-cont-out"></output></span>
+                <input id="play-cont" type="range" min="0.01" max="0.3" step="0.01" value="0.08" />
+              </label>
+              <div class="field">
+                <span>Dataset</span>
+                <div class="seg" id="play-dataset"></div>
+              </div>
+              <div class="row">
+                <label class="check"
+                  ><input type="checkbox" id="play-truth" checked /> Show injected outliers</label
+                >
+                <button type="button" class="ghost" id="play-reset">Reset points</button>
+              </div>
+            </div>
+
+            <div class="stats" id="play-stats">
+              <div><b id="st-auc">–</b><span>ROC AUC</span></div>
+              <div><b id="st-flag">–</b><span>Flagged</span></div>
+              <div><b id="st-fit">–</b><span>Fit</span></div>
+              <div><b id="st-score">–</b><span id="st-score-label">Score map</span></div>
+            </div>
+
+            <div class="card code-card">
+              <div class="code-head">
+                <span>Same thing in code</span>
+                <button class="copy" data-copy="#play-code" type="button">Copy</button>
+              </div>
+              <pre><code id="play-code"></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Compare -->
+      <section id="tab-compare" class="tab-panel" role="tabpanel" hidden>
+        <div class="compare-bar card">
+          <div class="field">
+            <span>Dataset</span>
+            <div class="seg" id="cmp-dataset"></div>
+          </div>
+          <label class="field narrow">
+            <span>Contamination <output id="cmp-cont-out"></output></span>
+            <input id="cmp-cont" type="range" min="0.01" max="0.3" step="0.01" value="0.08" />
+          </label>
+          <p class="cmp-progress" id="cmp-progress"></p>
+        </div>
+        <p class="hint left">
+          Each detector uses the settings the playground starts with. ROC AUC is measured against
+          the injected outliers. Click a panel to open it in the playground.
+        </p>
+        <div class="grid" id="cmp-grid"></div>
+      </section>
+
+      <!-- Time series -->
+      <section id="tab-series" class="tab-panel" role="tabpanel" hidden>
+        <div class="series-layout">
+          <div class="card">
+            <canvas id="series-canvas"></canvas>
+            <div class="legend">
+              <span><i class="sw sw-band"></i>Injected anomaly</span>
+              <span><i class="sw sw-out"></i>Flagged timestamp</span>
+              <span><i class="sw sw-line"></i>Threshold</span>
+            </div>
+            <div class="plot-error" id="series-error" hidden></div>
+          </div>
+          <div class="side">
+            <div class="card controls">
+              <label class="field">
+                <span>Detector</span>
+                <select id="ts-detector"></select>
+              </label>
+              <p class="det-title" id="ts-title"></p>
+              <div id="ts-params"></div>
+              <label class="field">
+                <span>Contamination <output id="ts-cont-out"></output></span>
+                <input id="ts-cont" type="range" min="0.01" max="0.3" step="0.01" value="0.1" />
+              </label>
+              <p class="hint left">
+                A noisy sine with a spike, a flat stretch where the sensor sticks, and a burst at a
+                higher frequency.
+              </p>
+            </div>
+            <div class="stats">
+              <div><b id="ts-auc">–</b><span>ROC AUC</span></div>
+              <div><b id="ts-flag">–</b><span>Flagged</span></div>
+              <div><b id="ts-fit">–</b><span>Fit</span></div>
+            </div>
+            <div class="card code-card">
+              <div class="code-head">
+                <span>Same thing in code</span>
+                <button class="copy" data-copy="#ts-code" type="button">Copy</button>
+              </div>
+              <pre><code id="ts-code"></code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="wrap foot">
+      <p>
+        outlierjs is BSD-2-Clause licensed and is a port of
+        <a href="https://github.com/yzhao062/pyod">PyOD</a> by Yue Zhao and contributors. If you use
+        it in research, please cite PyOD. outlierjs is an independent port and is not affiliated
+        with the PyOD project.
+      </p>
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>

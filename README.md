@@ -3,6 +3,7 @@
 [![CI](https://github.com/kishordgupta/outlierjs/actions/workflows/ci.yml/badge.svg)](https://github.com/kishordgupta/outlierjs/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/outlierjs.svg)](https://www.npmjs.com/package/outlierjs)
 [![license](https://img.shields.io/badge/license-BSD--2--Clause-blue.svg)](LICENSE)
+[![demo](https://img.shields.io/badge/demo-live-d9480f.svg)](https://kishordgupta.github.io/outlierjs/)
 
 **Outlier and anomaly detection for JavaScript and TypeScript.**
 
@@ -19,6 +20,11 @@ code. The only runtime dependency is [`ml-matrix`](https://github.com/mljs/matri
   matching accuracy (ROC AUC) and rank agreement.
 - **Typed and tree-shakeable:** ESM and CommonJS builds with full `.d.ts`
   declarations.
+
+**[Try the live demo →](https://kishordgupta.github.io/outlierjs/)** Every
+tabular and time-series detector runs in your browser, with score maps, a
+side-by-side comparison and ready-to-copy code. API reference:
+[kishordgupta.github.io/outlierjs/api](https://kishordgupta.github.io/outlierjs/api/).
 
 > outlierjs is an independent port and is not affiliated with the PyOD project.
 
