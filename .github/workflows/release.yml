@@ -16,8 +16,8 @@ jobs:
     name: Version PR or publish to npm
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -25,14 +25,13 @@ jobs:
       - run: npm ci
       - run: npm test
       - name: Create release PR or publish
-        uses: changesets/action@v1
+        uses: changesets/action@v2
         with:
-          version: npx changeset version
-          publish: npm run release
-          commit: 'chore: release'
-          title: 'chore: release'
+          version-script: npx changeset version
+          publish-script: npm run release
+          commit-message: 'chore: release'
+          pr-title: 'chore: release'
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Not needed once npm trusted publishing is configured for this repo.
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: 'true'

@@ -1,5 +1,5 @@
-// Smoke test of the built ESM bundle on every supported Node version.
-import * as od from '../dist/index.js';
+// Smoke test of the installed package (ESM) on every supported Node version.
+import * as od from 'outlierjs';
 
 const X = Array.from({ length: 50 }, (_, i) => [Math.sin(i), Math.cos(i)]);
 X.push([8, 8]);
