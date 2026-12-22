@@ -1,6 +1,6 @@
 {
   "name": "outlierjs",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Outlier and anomaly detection for JavaScript and TypeScript: a dependency-light port of PyOD's classical detectors (ECOD, COPOD, IForest, LOF, KNN, HBOS, PCA, GMM, OCSVM and more).",
   "keywords": [
     "outlier-detection",
