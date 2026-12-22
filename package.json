@@ -1,0 +1,96 @@
+{
+  "name": "outlierjs",
+  "version": "0.0.0",
+  "description": "Outlier and anomaly detection for JavaScript and TypeScript: a dependency-light port of PyOD's classical detectors (ECOD, COPOD, IForest, LOF, KNN, HBOS, PCA, GMM, OCSVM and more).",
+  "keywords": [
+    "outlier-detection",
+    "anomaly-detection",
+    "novelty-detection",
+    "pyod",
+    "isolation-forest",
+    "lof",
+    "ecod",
+    "copod",
+    "machine-learning",
+    "time-series",
+    "typescript"
+  ],
+  "license": "BSD-2-Clause",
+  "author": "Kishor Datta Gupta",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kishordgupta/outlierjs.git"
+  },
+  "bugs": {
+    "url": "https://github.com/kishordgupta/outlierjs/issues"
+  },
+  "homepage": "https://github.com/kishordgupta/outlierjs#readme",
+  "type": "module",
+  "sideEffects": false,
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "check:package": "publint && attw --pack . --profile node16",
+    "docs": "typedoc",
+    "fixtures": "python scripts/fixtures/generate_all.py",
+    "changeset": "changeset",
+    "release": "npm run build && changeset publish",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "ml-matrix": "^6.15.1"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.6",
+    "@changesets/cli": "^3.2.0",
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "prettier": "^3.10.3",
+    "publint": "^0.3.25",
+    "tsup": "^9.0.0",
+    "typedoc": "^0.28.20",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}

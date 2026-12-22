@@ -1,0 +1,6 @@
+# Reference implementation used to generate test fixtures.
+pyod==3.6.10
+scikit-learn==1.10.0
+scipy
+numpy
+numba
