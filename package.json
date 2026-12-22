@@ -24,7 +24,7 @@
   "bugs": {
     "url": "https://github.com/kishordgupta/outlierjs/issues"
   },
-  "homepage": "https://github.com/kishordgupta/outlierjs#readme",
+  "homepage": "https://kishordgupta.github.io/outlierjs/",
   "type": "module",
   "sideEffects": false,
   "main": "./dist/index.cjs",
@@ -56,7 +56,7 @@
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p demo",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
     "format": "prettier --write .",
@@ -66,6 +66,8 @@
     "test:coverage": "vitest run --coverage",
     "check:package": "publint && attw --pack . --profile node16",
     "docs": "typedoc",
+    "site": "npm run docs && node scripts/build-site.mjs",
+    "demo": "node scripts/build-site.mjs --watch",
     "fixtures": "python scripts/fixtures/generate_all.py",
     "changeset": "changeset",
     "release": "npm run build && changeset publish",
@@ -80,6 +82,7 @@
     "@eslint/js": "^10.0.1",
     "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^5.1.2",
+    "esbuild": "^0.28.2",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
     "globals": "^17.15.1",

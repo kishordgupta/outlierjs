@@ -71,7 +71,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npm run check:package
-      - run: npm run docs
+      - run: npm run site
       - name: Pack the tarball users will install
         run: npm pack
       - uses: actions/upload-artifact@v7

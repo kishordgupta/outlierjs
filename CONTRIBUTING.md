@@ -23,6 +23,8 @@ Node 22 or newer is needed for development (the published package runs on Node 1
 | `npm run build`                   | Build ESM + CJS bundles and type declarations into `dist/` |
 | `npm run check:package`           | `publint` and `are-the-types-wrong` on the built package   |
 | `npm run docs`                    | API reference (TypeDoc) into `docs/`                       |
+| `npm run site`                    | Demo page + API reference into `site/` (GitHub Pages)      |
+| `npm run demo`                    | Rebuild the demo on change (serve `site/` to view it)      |
 
 ## How detectors are tested against PyOD
 
