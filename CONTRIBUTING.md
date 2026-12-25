@@ -71,8 +71,14 @@ Releases are automated with [changesets](https://github.com/changesets/changeset
 
 1. PRs include a changeset (`npm run changeset`).
 2. On `main`, the Release workflow opens or updates a "chore: release" PR that bumps versions and updates `CHANGELOG.md`.
-3. Merging that PR publishes to npm with provenance.
+3. Merging that PR runs `scripts/publish.mjs`, which builds the package and stages the new version on npm with provenance.
+4. A maintainer publishes the staged version with 2FA: `npm stage list outlierjs`, then `npm stage approve <stage id>`.
+5. Tag the published commit (`vX.Y.Z`) and push the tag.
 
-npm publishing uses either [trusted publishing](https://docs.npmjs.com/trusted-publishers)
-(recommended: link this repository and the `release.yml` workflow on npmjs.com) or an
-`NPM_TOKEN` repository secret.
+npm only lets the `NPM_TOKEN` secret stage versions, which is why step 4 is needed. To publish
+without it, set up [trusted publishing](https://docs.npmjs.com/trusted-publishers) on npmjs.com
+(this repository, workflow `release.yml`), then set the repository variable `NPM_PUBLISH_MODE`
+to `direct` and delete the token.
+
+The demo page and API reference (https://kishordgupta.github.io/outlierjs/) are rebuilt and
+deployed by the Site workflow on every push to `main`.
