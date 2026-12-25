@@ -30,32 +30,16 @@ jobs:
       - run: npm install -g npm@11
       - run: npm ci
       - run: npm test
-      # A token cannot publish the first version of a new package: it can only
-      # stage it, and a maintainer approves it with 2FA (`npm stage approve`).
-      - name: Check whether the package exists on npm
-        id: registry
-        run: |
-          name=$(node -p "require('./package.json').name")
-          code=$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/$name")
-          case "$code" in
-            200) echo "exists=true" >> "$GITHUB_OUTPUT" ;;
-            404) echo "exists=false" >> "$GITHUB_OUTPUT" ;;
-            *) echo "Unexpected registry response: $code" && exit 1 ;;
-          esac
-      - name: Stage the first version for approval
-        if: steps.registry.outputs.exists == 'false'
-        run: npm run build && npm stage publish --access public --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-      - name: Create release PR or publish
-        if: steps.registry.outputs.exists == 'true'
+      - name: Create release PR or stage/publish
         uses: changesets/action@v2
         with:
           version-script: npx changeset version
-          publish-script: npm run release
+          publish-script: node scripts/publish.mjs
           commit-message: 'chore: release'
           pr-title: 'chore: release'
         env:
-          # Not needed once npm trusted publishing is configured for this repo.
+          # Not needed once npm trusted publishing is configured for this repo;
+          # then also set the repository variable NPM_PUBLISH_MODE=direct.
+          NPM_PUBLISH_MODE: ${{ vars.NPM_PUBLISH_MODE }}
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
           NPM_CONFIG_PROVENANCE: 'true'
