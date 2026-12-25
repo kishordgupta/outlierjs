@@ -92,12 +92,12 @@ const cssVar = (name: string) =>
 type RGB = [number, number, number];
 function palette(): { inLow: RGB; inHigh: RGB; outLow: RGB; outHigh: RGB } {
   return dark.matches
-    ? { inLow: [24, 30, 42], inHigh: [44, 68, 100], outLow: [38, 33, 34], outHigh: [84, 47, 34] }
+    ? { inLow: [22, 25, 28], inHigh: [52, 63, 72], outLow: [34, 25, 27], outHigh: [74, 34, 34] }
     : {
-        inLow: [244, 247, 251],
-        inHigh: [190, 208, 230],
-        outLow: [251, 240, 233],
-        outHigh: [244, 190, 160],
+        inLow: [246, 246, 246],
+        inHigh: [198, 205, 211],
+        outLow: [251, 244, 243],
+        outHigh: [243, 207, 203],
       };
 }
 const lerp = (a: RGB, b: RGB, u: number): RGB => [
