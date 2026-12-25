@@ -10,40 +10,55 @@
     />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='10' cy='20' r='4' fill='%232b4a6f'/%3E%3Ccircle cx='15' cy='14' r='4' fill='%232b4a6f'/%3E%3Ccircle cx='25' cy='7' r='4.5' fill='%23d9480f'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='10' cy='20' r='4' fill='%23333f48'/%3E%3Ccircle cx='15' cy='14' r='4' fill='%23333f48'/%3E%3Ccircle cx='25' cy='7' r='4.5' fill='%23b40a0a'/%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:wght@400;500;600;700&display=swap"
     />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header class="top">
-      <div class="wrap top-row">
-        <a class="brand" href="./">
-          <svg viewBox="0 0 32 32" aria-hidden="true">
-            <circle cx="10" cy="20" r="4" class="dot-in" />
-            <circle cx="15" cy="14" r="4" class="dot-in" />
-            <circle cx="25" cy="7" r="4.5" class="dot-out" />
-          </svg>
-          outlierjs
-        </a>
-        <nav class="links">
-          <a href="api/">API docs</a>
-          <a href="https://www.npmjs.com/package/outlierjs">npm</a>
-          <a href="https://github.com/kishordgupta/outlierjs">GitHub</a>
-        </nav>
-      </div>
-    </header>
+    <div class="masthead">
+      <header class="top">
+        <div class="wrap top-row">
+          <a class="brand" href="./">
+            <svg viewBox="0 0 32 32" aria-hidden="true">
+              <circle cx="10" cy="20" r="4" class="dot-in" />
+              <circle cx="15" cy="14" r="4" class="dot-in" />
+              <circle cx="25" cy="7" r="4.5" class="dot-out" />
+            </svg>
+            outlierjs
+          </a>
+          <nav class="links">
+            <a href="api/">API docs</a>
+            <a href="https://www.npmjs.com/package/outlierjs">npm</a>
+            <a href="https://github.com/kishordgupta/outlierjs">GitHub</a>
+          </nav>
+        </div>
+      </header>
 
-    <section class="hero wrap">
-      <h1>Outlier detection for JavaScript</h1>
-      <p class="lede">
-        38 detectors ported from <a href="https://github.com/yzhao062/pyod">PyOD</a>, tested against
-        it to about 1e-7. Everything below runs in your browser.
-      </p>
-      <div class="install">
-        <code id="install-cmd">npm install outlierjs</code>
-        <button class="copy" data-copy="#install-cmd" type="button">Copy</button>
-      </div>
-    </section>
+      <section class="hero wrap">
+        <p class="eyebrow">38 detectors, ported from PyOD</p>
+        <h1>Outlier detection for <em>JavaScript</em></h1>
+        <p class="lede">
+          38 detectors ported from <a href="https://github.com/yzhao062/pyod">PyOD</a>, tested
+          against it to about 1e-7. Everything below runs in your browser.
+        </p>
+        <div class="hero-actions">
+          <div class="install">
+            <code id="install-cmd">npm install outlierjs</code>
+            <button class="copy" data-copy="#install-cmd" type="button">Copy</button>
+          </div>
+          <a class="btn" href="api/">API docs <span class="arrow" aria-hidden="true">→</span></a>
+          <a class="btn outline" href="https://github.com/kishordgupta/outlierjs"
+            >GitHub <span class="arrow" aria-hidden="true">→</span></a
+          >
+        </div>
+      </section>
+    </div>
 
     <div class="wrap">
       <div class="tabs" role="tablist">
@@ -182,13 +197,15 @@
       </section>
     </main>
 
-    <footer class="wrap foot">
-      <p>
-        outlierjs is BSD-2-Clause licensed and is a port of
-        <a href="https://github.com/yzhao062/pyod">PyOD</a> by Yue Zhao and contributors. If you use
-        it in research, please cite PyOD. outlierjs is an independent port and is not affiliated
-        with the PyOD project.
-      </p>
+    <footer class="foot">
+      <div class="wrap">
+        <p>
+          outlierjs is BSD-2-Clause licensed and is a port of
+          <a href="https://github.com/yzhao062/pyod">PyOD</a> by Yue Zhao and contributors. If you
+          use it in research, please cite PyOD. outlierjs is an independent port and is not
+          affiliated with the PyOD project.
+        </p>
+      </div>
     </footer>
 
     <script src="main.js"></script>

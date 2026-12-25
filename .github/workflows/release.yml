@@ -3,6 +3,10 @@ name: Release
 on:
   push:
     branches: [main]
+    # The demo site is not part of the package.
+    paths-ignore:
+      - 'demo/**'
+      - 'scripts/build-site.mjs'
 
 concurrency: ${{ github.workflow }}-${{ github.ref }}
 
