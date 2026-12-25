@@ -3,7 +3,7 @@
 [![CI](https://github.com/kishordgupta/outlierjs/actions/workflows/ci.yml/badge.svg)](https://github.com/kishordgupta/outlierjs/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/outlierjs.svg)](https://www.npmjs.com/package/outlierjs)
 [![license](https://img.shields.io/badge/license-BSD--2--Clause-blue.svg)](LICENSE)
-[![demo](https://img.shields.io/badge/demo-live-d9480f.svg)](https://kishordgupta.github.io/outlierjs/)
+[![demo](https://img.shields.io/badge/demo-live-b40a0a.svg)](https://kishordgupta.github.io/outlierjs/)
 
 **Outlier and anomaly detection for JavaScript and TypeScript.**
 
@@ -70,6 +70,14 @@ rocAuc(yTest, new LOF({ nNeighbors: 20 }).fit(Xtrain).decisionFunction(Xtest));
 ```
 
 CommonJS works too: `const { ECOD } = require('outlierjs');`
+
+## Documentation
+
+- **Live demo:** [kishordgupta.github.io/outlierjs](https://kishordgupta.github.io/outlierjs/).
+  Try every detector in your browser on 2-D datasets and a time series, compare
+  them side by side, and copy the matching code.
+- **API reference:** [kishordgupta.github.io/outlierjs/api](https://kishordgupta.github.io/outlierjs/api/).
+- **Coming from PyOD:** see [below](#coming-from-pyod).
 
 ## Detectors
 

@@ -3,5 +3,11 @@
   "out": "docs",
   "excludePrivate": true,
   "excludeInternal": true,
-  "readme": "README.md"
+  "readme": "README.md",
+  "navigationLinks": {
+    "Live demo": "https://kishordgupta.github.io/outlierjs/",
+    "GitHub": "https://github.com/kishordgupta/outlierjs",
+    "npm": "https://www.npmjs.com/package/outlierjs"
+  },
+  "hostedBaseUrl": "https://kishordgupta.github.io/outlierjs/api/"
 }
